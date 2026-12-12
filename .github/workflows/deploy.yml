@@ -1,0 +1,53 @@
+
+name: Shopping App CI-CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Test application
+        run: |
+          test -f index.html
+          grep -q "Online Shopping Application" index.html
+          grep -q "addToCart" index.html
+          echo "All basic checks passed"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build application
+        run: |
+          mkdir dist
+          cp index.html dist/
+
+      - name: Upload application
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: test-and-build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy application
+        id: deployment
+        uses: actions/deploy-pages@v4
