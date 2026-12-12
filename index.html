@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Shopping App</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f2f2f2;
+        }
+        .product {
+            background: white;
+            padding: 20px;
+            margin: 30px auto;
+            width: 250px;
+            border-radius: 10px;
+        }
+        button {
+            background: green;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Online Shopping Application</h1>
+    <p>DevOps Assignment 01</p>
+    <p>Advaith V - URK24CS1191</p>
+
+    <div class="product">
+        <h2>Headphones</h2>
+        <p>Price: Rs. 999</p>
+        <button onclick="addToCart()">
+            Add to Cart
+        </button>
+    </div>
+
+    <h3>Cart Items: <span id="cart">0</span></h3>
+
+    <script>
+        let count = 0;
+
+        function addToCart() {
+            count++;
+            document.getElementById("cart").innerText = count;
+        }
+    </script>
+</body>
+</html>
